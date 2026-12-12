@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import "./globals.css";
 
 const nexa = localFont({
@@ -64,7 +65,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={nexa.className}>{children}</body>
+      <body className={nexa.className}>
+        <Script id="gtm-init" strategy="beforeInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            gtag('js', new Date());
+            window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});`}
+        </Script>
+        <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-WQBRC8C4" />
+        {children}
+      </body>
     </html>
   );
 }
